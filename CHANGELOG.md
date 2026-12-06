@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/legal-web-library`, newest first.
 
+## 0.1.4
+
+formatEuros takes its region from internationalization-web-library's regionalTag (`pt-PT`, `en-US`).
+
 ## 0.1.3
 
 Workflows from git-hub-action-library v0.2.2: npm Trusted Publishing only
