@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/legal-web-library`, newest first.
 
+## 0.1.5
+
+Uses the newest development builds (web-library 0.12.1-development.75 and the libraries below it), so the Luis Pires Decor sites install one copy of each.
+
 ## 0.1.4
 
 formatEuros takes its region from internationalization-web-library's regionalTag (`pt-PT`, `en-US`).
