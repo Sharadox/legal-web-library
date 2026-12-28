@@ -1,3 +1,4 @@
+import { regionalTag } from "@sharadox/internationalization-web-library/language-tag";
 import { SEPARATOR } from "@sharadox/web-library/text/separator";
 import type { CompanyIdentificationProperties } from "@sharadox/legal-web-library/company-identification/type";
 import type { LegalLocale } from "@sharadox/legal-web-library/legal-locale/type";
@@ -14,9 +15,7 @@ export const COMPANY_IDENTIFICATION = {
 
 /** An amount in euros, written the way the language writes it ("€1,000.00", "1000,00 €"). */
 export function formatEuros(amount: number, locale: LegalLocale): string {
-  return new Intl.NumberFormat(locale === "pt" ? "pt-PT" : "en-US", { style: "currency", currency: "EUR" }).format(
-    amount,
-  );
+  return new Intl.NumberFormat(regionalTag(locale), { style: "currency", currency: "EUR" }).format(amount);
 }
 
 /**
