@@ -1,0 +1,291 @@
+{
+  "name": "@sharadox/legal-web-library",
+  "description": "What a website in Portugal must show by law: the complaints book, the consumer dispute resolution center for each region and the company's identification.",
+  "homepage": "https://sharadox.com/en/documentation/legal-web-library",
+  "install": "pnpm add @sharadox/legal-web-library",
+  "guide": "What a website in Portugal must show by law, written once for every site:\n\n| Import                     | What it is                                                                                                                                                                        | Law                                           |\n| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |\n| `…/complaints-book`        | `COMPLAINTS_BOOK`: the electronic complaints book's address and name                                                                                                              | Decreto-Lei 156/2005 (Decreto-Lei 74/2017)    |\n| `…/complaints-book-link`   | `<ComplaintsBookLink locale className? />`: the link to it, in a new tab                                                                                                          | the same                                      |\n| `…/dispute-resolution`     | `DISPUTE_RESOLUTION_CENTERS` (`algarve`: CIMAAL; `national`: CNIACC, for regions without their own) and `CONSUMER_PORTAL`                                                         | Lei 144/2015, article 18                      |\n| `…/dispute-notice`         | `<DisputeNotice center locale />`: \"In case of a consumer dispute, you can turn to…\", the center and the consumer portal, as text and links; `DISPUTE_NOTICE`, its words          | the same                                      |\n| `…/company-identification` | `<CompanyIdentification company={{ office, number, shareCapital? }} locale />`: registered office, registration number and share capital; `formatEuros`, `COMPANY_IDENTIFICATION` | Código das Sociedades Comerciais, article 171 |\n\nTexts come in English and Portuguese (`LegalLocale`, `\"en\" | \"pt\"`). The components are unstyled text and links, so they sit in any paragraph of any design:\n\n```tsx\nimport { ComplaintsBookLink } from \"@sharadox/legal-web-library/complaints-book-link\";\nimport { DisputeNotice } from \"@sharadox/legal-web-library/dispute-notice\";\nimport { DISPUTE_RESOLUTION_CENTERS } from \"@sharadox/legal-web-library/dispute-resolution\";\n\n<ComplaintsBookLink locale=\"pt\" className={styles.link} />\n<p><DisputeNotice center={DISPUTE_RESOLUTION_CENTERS.algarve} locale=\"pt\" /></p>\n```\n\nThe European online dispute resolution platform closed in July 2025, so sites no longer link to it.",
+  "modules": [
+    {
+      "name": "company-identification",
+      "summary": "",
+      "exports": [
+        {
+          "name": "COMPANY_IDENTIFICATION",
+          "kind": "constant",
+          "import": "@sharadox/legal-web-library/company-identification",
+          "signatures": ["COMPANY_IDENTIFICATION: { office; number; shareCapital }"],
+          "summary": "The identification's labels.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "formatEuros",
+          "kind": "function",
+          "import": "@sharadox/legal-web-library/company-identification",
+          "signatures": ["formatEuros(amount: number, locale: LegalLocale): string"],
+          "summary": "An amount in euros, written the way the language writes it (\"€1,000.00\", \"1000,00 €\").",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "CompanyIdentification",
+          "kind": "component",
+          "import": "@sharadox/legal-web-library/company-identification",
+          "signatures": ["CompanyIdentification(properties: CompanyIdentificationProperties): Element"],
+          "summary": "The company identification: registered office, then registration number and share capital. Text only, so it sits\nin any paragraph.",
+          "examples": [
+            "<p><CompanyIdentification company={{ office: \"…\", number: \"513385207\", shareCapital: 1000 }} locale=\"en\" /></p>"
+          ],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "Company",
+          "kind": "interface",
+          "import": "@sharadox/legal-web-library/company-identification/type",
+          "signatures": ["interface Company"],
+          "summary": "What Portuguese company law asks a company to show (Código das Sociedades Comerciais, article 171).",
+          "examples": [],
+          "members": [
+            {
+              "name": "office",
+              "type": "string",
+              "optional": false,
+              "summary": "The registered office (\"sede\"), as in the commercial registry.",
+              "default": ""
+            },
+            {
+              "name": "number",
+              "type": "string",
+              "optional": false,
+              "summary": "The single registration and tax number (\"número único de matrícula e de pessoa coletiva\").",
+              "default": ""
+            },
+            {
+              "name": "shareCapital",
+              "type": "number",
+              "optional": true,
+              "summary": "Share capital in euros; companies without one (sole traders) leave it out.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        },
+        {
+          "name": "CompanyIdentificationProperties",
+          "kind": "interface",
+          "import": "@sharadox/legal-web-library/company-identification/type",
+          "signatures": ["interface CompanyIdentificationProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "company",
+              "type": "Company",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "locale",
+              "type": "LegalLocale",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "complaints-book",
+      "summary": "",
+      "exports": [
+        {
+          "name": "COMPLAINTS_BOOK",
+          "kind": "constant",
+          "import": "@sharadox/legal-web-library/complaints-book",
+          "signatures": [
+            "COMPLAINTS_BOOK: { url: \"https://www.livroreclamacoes.pt/\"; name: { en: \"Livro de Reclamações (Complaints Book)\"; pt: \"Livro de Reclamações\" } }"
+          ],
+          "summary": "Portugal's official electronic complaints book. Every business that serves consumers in Portugal links to it from\nits website (Decreto-Lei 156/2005, as changed by Decreto-Lei 74/2017). Its legal name stays in Portuguese; the\nEnglish adds what it is.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "complaints-book-link",
+      "summary": "",
+      "exports": [
+        {
+          "name": "ComplaintsBookLink",
+          "kind": "component",
+          "import": "@sharadox/legal-web-library/complaints-book-link",
+          "signatures": ["ComplaintsBookLink(properties: ComplaintsBookLinkProperties): Element"],
+          "summary": "The link to Portugal's electronic complaints book, opening in a new tab. Unstyled: style it through `className`.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "ComplaintsBookLinkProperties",
+          "kind": "interface",
+          "import": "@sharadox/legal-web-library/complaints-book-link/type",
+          "signatures": ["interface ComplaintsBookLinkProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "locale",
+              "type": "LegalLocale",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "dispute-notice",
+      "summary": "",
+      "exports": [
+        {
+          "name": "DISPUTE_NOTICE",
+          "kind": "constant",
+          "import": "@sharadox/legal-web-library/dispute-notice",
+          "signatures": ["DISPUTE_NOTICE: { lead; more }"],
+          "summary": "The notice's words around the two links.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "DisputeNotice",
+          "kind": "component",
+          "import": "@sharadox/legal-web-library/dispute-notice",
+          "signatures": ["DisputeNotice(properties: DisputeNoticeProperties): Element"],
+          "summary": "The consumer dispute notice (Lei 144/2015, article 18): the center's name and website, then the consumer portal.\nText and links only, so it sits in any paragraph.",
+          "examples": ["<p><DisputeNotice center={DISPUTE_RESOLUTION_CENTERS.algarve} locale=\"pt\" /></p>"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "DisputeNoticeProperties",
+          "kind": "interface",
+          "import": "@sharadox/legal-web-library/dispute-notice/type",
+          "signatures": ["interface DisputeNoticeProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "center",
+              "type": "DisputeResolutionCenter",
+              "optional": false,
+              "summary": "The business's center, from `DISPUTE_RESOLUTION_CENTERS`.",
+              "default": ""
+            },
+            {
+              "name": "locale",
+              "type": "LegalLocale",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "dispute-resolution",
+      "summary": "",
+      "exports": [
+        {
+          "name": "DISPUTE_RESOLUTION_CENTERS",
+          "kind": "constant",
+          "import": "@sharadox/legal-web-library/dispute-resolution",
+          "signatures": ["DISPUTE_RESOLUTION_CENTERS: { algarve; national }"],
+          "summary": "The consumer dispute resolution centers a business names on its website (Lei 144/2015, article 18): the one for\nits region, or the national one where no regional center covers it.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "CONSUMER_PORTAL",
+          "kind": "constant",
+          "import": "@sharadox/legal-web-library/dispute-resolution",
+          "signatures": ["CONSUMER_PORTAL: { name: \"consumidor.gov.pt\"; url: \"https://www.consumidor.gov.pt/\" }"],
+          "summary": "Portugal's consumer portal, which lists every center.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "DisputeResolutionCenter",
+          "kind": "interface",
+          "import": "@sharadox/legal-web-library/dispute-resolution/type",
+          "signatures": ["interface DisputeResolutionCenter"],
+          "summary": "A consumer dispute resolution center (an \"entidade de resolução alternativa de litígios de consumo\").",
+          "examples": [],
+          "members": [
+            {
+              "name": "name",
+              "type": "string",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "legal-locale",
+      "summary": "",
+      "exports": [
+        {
+          "name": "LegalLocale",
+          "kind": "type",
+          "import": "@sharadox/legal-web-library/legal-locale/type",
+          "signatures": ["type LegalLocale = \"en\" | \"pt\""],
+          "summary": "The languages the legal texts come in.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "LegalText",
+          "kind": "type",
+          "import": "@sharadox/legal-web-library/legal-locale/type",
+          "signatures": ["type LegalText = Readonly<Record<LegalLocale, string>>"],
+          "summary": "A text in every legal locale.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,72 @@
 # @sharadox/legal-web-library
 
-> What a Portuguese website must show by law, en/pt: complaints book link, consumer dispute notice, company identification. Unstyled text and links.
+> What a website in Portugal must show by law: the complaints book, the consumer dispute resolution center for each region and the company's identification.
 
-- complaints-book COMPLAINTS_BOOK { url https://www.livroreclamacoes.pt/, name { en, pt } } (DL 156/2005)
-- complaints-book-link <ComplaintsBookLink locale className? /> (new tab)
-- dispute-resolution DISPUTE_RESOLUTION_CENTERS { algarve: CIMAAL consumoalgarve.pt, national: CNIACC cniacc.pt }, CONSUMER_PORTAL consumidor.gov.pt (Lei 144/2015 art. 18)
-- dispute-notice <DisputeNotice center locale /> text + links (fragment); DISPUTE_NOTICE { lead, more }
-- company-identification <CompanyIdentification company={{ office, number, shareCapital? }} locale /> (fragment with <br>); formatEuros(amount, locale); COMPANY_IDENTIFICATION labels (CSC art. 171)
-- legal-locale/type LegalLocale "en" | "pt", LegalText
-- EU ODR platform closed July 2025: no link needed
-- Changes by version: CHANGELOG.md (in the package)
+Full documentation: https://sharadox.com/en/documentation/legal-web-library
+
+What a website in Portugal must show by law, written once for every site:
+
+| Import                     | What it is                                                                                                                                                                        | Law                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `…/complaints-book`        | `COMPLAINTS_BOOK`: the electronic complaints book's address and name                                                                                                              | Decreto-Lei 156/2005 (Decreto-Lei 74/2017)    |
+| `…/complaints-book-link`   | `<ComplaintsBookLink locale className? />`: the link to it, in a new tab                                                                                                          | the same                                      |
+| `…/dispute-resolution`     | `DISPUTE_RESOLUTION_CENTERS` (`algarve`: CIMAAL; `national`: CNIACC, for regions without their own) and `CONSUMER_PORTAL`                                                         | Lei 144/2015, article 18                      |
+| `…/dispute-notice`         | `<DisputeNotice center locale />`: "In case of a consumer dispute, you can turn to…", the center and the consumer portal, as text and links; `DISPUTE_NOTICE`, its words          | the same                                      |
+| `…/company-identification` | `<CompanyIdentification company={{ office, number, shareCapital? }} locale />`: registered office, registration number and share capital; `formatEuros`, `COMPANY_IDENTIFICATION` | Código das Sociedades Comerciais, article 171 |
+
+Texts come in English and Portuguese (`LegalLocale`, `"en" | "pt"`). The components are unstyled text and links, so they sit in any paragraph of any design:
+
+```tsx
+import { ComplaintsBookLink } from "@sharadox/legal-web-library/complaints-book-link";
+import { DisputeNotice } from "@sharadox/legal-web-library/dispute-notice";
+import { DISPUTE_RESOLUTION_CENTERS } from "@sharadox/legal-web-library/dispute-resolution";
+
+<ComplaintsBookLink locale="pt" className={styles.link} />
+<p><DisputeNotice center={DISPUTE_RESOLUTION_CENTERS.algarve} locale="pt" /></p>
+```
+
+The European online dispute resolution platform closed in July 2025, so sites no longer link to it.
+
+## Install
+
+```sh
+pnpm add @sharadox/legal-web-library
+```
+
+## API
+
+Each export in a line: its signature and the first sentence of its JSDoc. Its properties, examples and the rest of its words: https://sharadox.com/en/documentation/legal-web-library.
+
+### `@sharadox/legal-web-library/company-identification`
+
+- `COMPANY_IDENTIFICATION: { office; number; shareCapital }`: The identification's labels.
+- `formatEuros(amount: number, locale: LegalLocale): string`: An amount in euros, written the way the language writes it ("€1,000.00", "1000,00 €").
+- `CompanyIdentification(properties: CompanyIdentificationProperties): Element`: The company identification: registered office, then registration number and share capital.
+- `interface Company`: What Portuguese company law asks a company to show (Código das Sociedades Comerciais, article 171).
+- `interface CompanyIdentificationProperties`
+
+### `@sharadox/legal-web-library/complaints-book`
+
+- `COMPLAINTS_BOOK: { url: "https://www.livroreclamacoes.pt/"; name: { en: "Livro de Reclamações (Complaints Book)"; pt: "Livro de Reclamações" } }`: Portugal's official electronic complaints book.
+
+### `@sharadox/legal-web-library/complaints-book-link`
+
+- `ComplaintsBookLink(properties: ComplaintsBookLinkProperties): Element`: The link to Portugal's electronic complaints book, opening in a new tab.
+- `interface ComplaintsBookLinkProperties`
+
+### `@sharadox/legal-web-library/dispute-notice`
+
+- `DISPUTE_NOTICE: { lead; more }`: The notice's words around the two links.
+- `DisputeNotice(properties: DisputeNoticeProperties): Element`: The consumer dispute notice (Lei 144/2015, article 18): the center's name and website, then the consumer portal.
+- `interface DisputeNoticeProperties`
+
+### `@sharadox/legal-web-library/dispute-resolution`
+
+- `DISPUTE_RESOLUTION_CENTERS: { algarve; national }`: The consumer dispute resolution centers a business names on its website (Lei 144/2015, article 18): the one for its region, or the national one where no regional center covers it.
+- `CONSUMER_PORTAL: { name: "consumidor.gov.pt"; url: "https://www.consumidor.gov.pt/" }`: Portugal's consumer portal, which lists every center.
+- `interface DisputeResolutionCenter`: A consumer dispute resolution center (an "entidade de resolução alternativa de litígios de consumo").
+
+### `@sharadox/legal-web-library/legal-locale`
+
+- `type LegalLocale = "en" | "pt"`: The languages the legal texts come in.
+- `type LegalText = Readonly<Record<LegalLocale, string>>`: A text in every legal locale.
